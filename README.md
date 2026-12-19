@@ -1,24 +1,23 @@
-# AI Host Reels — Magi-2 + Claude (from Instagram reel DgTQgFkSbLZ)
+# AI Host Reels — Magi-2 + Claude
 
-Build of the system in Daniel Mints' Instagram reel (Nov 28, 2026):
-8 Instagram accounts, each with its own AI host, 1 reel a day each,
-8 hooks tested in parallel, double down on the winner — generated
+A dry-run planner and workflow for testing AI-host short-form video:
+8 accounts, each with its own AI host, 1 reel a day each, 8 hooks
+tested as a batch, then double down on the winner. Generation runs
 inside Claude via the Higgsfield MCP connector, using Sand.ai's Magi-2.
 
 **Paper / dry-run only.** Nothing in this repo logs in, signs up,
 spends money, or generates video. The planner (`scripts/plan_batch.py`)
 makes no network calls and needs no API key.
 
-## What the reel claims vs verified reality
+## Pricing and platform constraints (verified)
 
-| # | Reel claim | Verified reality | Source |
+| # | Topic | Verified facts | Source |
 |---|---|---|---|
-| 1 | Magi-2 is "completely free" | **False. Not free.** API $0.08/sec (10s = $0.80, 30s = $2.40). Web app 2.5 credits/sec (10s = 25 credits ≈ $1.23 on Plus $59/1,200 credits; 30s = 75 credits ≈ $3.69). Free plan has 0 credits and cannot generate. | [Higgsfield Magi-2 API reference](https://open.higgsfield.ai/models/sand/magi-2/text-to-video/api-reference), [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| 2 | "Generate 8 videos simultaneously" | **False as stated.** Credit-based Magi-2 runs **one job at a time** by default; higher concurrency only on Enterprise. The web app runs 1–4 parallel depending on plan. What Claude does is **orchestrate/queue** the 8 jobs — they render sequentially. | [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| 3 | Magi-2, 8 hosts, 1 reel/day each, test hooks, double down on winner | **True as a workflow.** Magi-2 launched Nov 24, 2026 on Higgsfield: 4–30s, 1080p, 25fps, 6 aspect ratios incl. 9:16, video + sound together, up to 10 images / 5 videos / 5 audio refs, or start + optional end frame. Soul characters are Higgsfield's recurring-face feature — one Soul ID per host keeps the face consistent. | [Higgsfield Magi-2 launch blog, Nov 25, 2026](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| 4 | "3-day trial / 75% off" | **Unverified — creator's spoken claim only.** Personalised offer, no discount code or trial link in the reel, not confirmed on Higgsfield's pricing pages. Do not budget on it. (Higgsfield's own MCP guide does mention a 3-day trial offer for *eligible new users* in Claude — eligibility and terms are unconfirmed for any given account, so check your own account.) | [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
-| 5 | Connect Higgsfield MCP to Claude, attach SKILL.md, prompt "Generate 8 AI-host Reels in parallel…" | **True.** MCP URL `https://mcp.higgsfield.ai/mcp`, Claude web/Desktop: Settings → Connectors → Add custom connector → sign in/authorise. No API key. Requires an active paid subscription; every generation deducts credits. Claude Code alternative: `npm i -g @higgsfield/cli; higgsfield auth login; npx skills add higgsfield-ai/skills`. Test: ask Claude "What is my Higgsfield credit balance?" | [Higgsfield help center — connect to an AI agent](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent), [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
-| 6 | Comment "HOST" for the setup pack | **Just the creator's DM trigger.** It is not a product, a code, or a requirement. This repo is the setup pack, built from the official docs instead. | — |
+| 1 | Cost | **Not free.** API $0.08/sec (10s = $0.80, 30s = $2.40). Web app 2.5 credits/sec (10s = 25 credits ≈ $1.23 on Plus $59/1,200 credits; 30s = 75 credits ≈ $3.69). Free plan has 0 credits and cannot generate. | [Higgsfield Magi-2 API reference](https://open.higgsfield.ai/models/sand/magi-2/text-to-video/api-reference), [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
+| 2 | Concurrency | Credit-based Magi-2 runs **one job at a time** by default; higher concurrency only on Enterprise. The web app runs 1–4 parallel depending on plan. What Claude does is **orchestrate/queue** the 8 jobs — they render sequentially. | [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
+| 3 | Workflow | Magi-2 launched Nov 24, 2026 on Higgsfield: 4–30s, 1080p, 25fps, 6 aspect ratios incl. 9:16, video + sound together, up to 10 images / 5 videos / 5 audio refs, or start + optional end frame. Soul characters are Higgsfield's recurring-face feature — one Soul ID per host keeps the face consistent. | [Higgsfield Magi-2 launch blog, Nov 25, 2026](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
+| 4 | Trial / discounts | **Do not budget on promotional claims.** No generally available trial or discount was confirmed on Higgsfield's pricing pages. (Higgsfield's own MCP guide does mention a 3-day trial offer for *eligible new users* in Claude — eligibility and terms are unconfirmed for any given account, so check your own account.) | [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
+| 5 | Claude integration | MCP URL `https://mcp.higgsfield.ai/mcp`, Claude web/Desktop: Settings → Connectors → Add custom connector → sign in/authorise. No API key. Requires an active paid subscription; every generation deducts credits. Claude Code alternative: `npm i -g @higgsfield/cli; higgsfield auth login; npx skills add higgsfield-ai/skills`. Test: ask Claude "What is my Higgsfield credit balance?" | [Higgsfield help center — connect to an AI agent](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent), [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
 
 ## Cost table — batch of 8 reels
 
@@ -35,10 +34,10 @@ Per clip: 10s = $0.80 API / 25 credits; 15s = $1.20 / 37.5 credits;
 30s = $2.40 / 75 credits. The web app costs ~54% more than the API
 on the Plus plan. A re-run of a failed clip costs again — budget for it.
 
-For the reel's full pitch (8 accounts × 1 reel/day), that is 8 reels a
+At full cadence (8 accounts × 1 reel/day), that is 8 reels a
 day, every day: at 10s each, **$6.40/day API ($44.80/week) or 200
 credits/day (1,400/week — more than the whole Plus monthly allowance
-of 1,200)**. The "free" framing hides a real recurring bill.
+of 1,200)**. Budget for it as a recurring bill, not a free tool.
 
 ## Setup (summary — full steps in SETUP.md)
 
@@ -50,7 +49,7 @@ of 1,200)**. The "free" framing hides a real recurring bill.
 3. Create a Soul host character per account, note the Soul ID.
 4. Drop `SKILL.md` into Claude, pick a niche, fill in
    `configs/<batch>.json`, run the planner, confirm the cost, then
-   generate with the reel's prompt:
+   generate with a batch prompt such as:
    > Generate 8 AI-host Reels in parallel, each with a different hook, use higgsfield
 5. Post manually in Instagram — auto-posting is NOT part of this build.
    Log results in `tracking.csv` and score after 48–72 hours
@@ -60,9 +59,9 @@ of 1,200)**. The "free" framing hides a real recurring bill.
 
 | File | What it is |
 |---|---|
-| `README.md` | This file — claims vs reality, costs, next steps |
+| `README.md` | This file — pricing, platform constraints, costs, next steps |
 | `SETUP.md` | Step-by-step: MCP connect, CLI alternative, Soul host, tracking |
-| `SKILL.md` | Claude skill (drop into Claude) replicating the reel's workflow |
+| `SKILL.md` | Claude skill (drop into Claude) for the batch workflow |
 | `prompts/8-hooks.md` | 8 hook archetypes + fill-in template + worked examples |
 | `configs/example-batch.json` | Example batch config (example niche only) |
 | `scripts/plan_batch.py` | Dry-run planner: briefs + cost estimate, no network, no spend |
@@ -92,7 +91,6 @@ python3 scripts/plan_batch.py --config configs/example-batch.json
 
 ## Sources
 
-- Reel: https://www.instagram.com/reel/DgTQgFkSbLZ/ (Daniel Mints, Nov 28, 2026)
 - Higgsfield Magi-2 launch / access guide (Nov 25, 2026): https://higgsfield.ai/blog/best-ways-to-access-magi-2
 - Higgsfield Magi-2 API reference ($0.08/sec): https://open.higgsfield.ai/models/sand/magi-2/text-to-video/api-reference
 - Higgsfield MCP connect guide: https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP

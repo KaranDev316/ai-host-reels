@@ -76,7 +76,7 @@ field `host.soul_id`) and re-run the planner so the prompts include it.
    as the working instructions).
 2. Copy `prompts/8-hooks.md` and your batch config into the chat, or
    point Claude at this project folder.
-3. Use the reel's exact prompt (it works once the skill + connector are
+3. Use a batch prompt like this (once the skill + connector are
    in place):
 
    > Generate 8 AI-host Reels in parallel, each with a different hook, use higgsfield
@@ -84,8 +84,8 @@ field `host.soul_id`) and re-run the planner so the prompts include it.
    **What that prompt actually does:** Claude writes 8 briefs (one per
    hook archetype), shows the cost, waits for your confirmation, then
    queues the 8 Magi-2 jobs. They run **one at a time** on Higgsfield's
-   side — "in parallel" in the reel means Claude orchestrating the
-   batch, not 8 simultaneous renders.
+   side — "in parallel" here means Claude orchestrating the batch,
+   not 8 simultaneous renders.
 
 ## 5. Generate (cost first)
 
@@ -130,8 +130,8 @@ Rules:
 
 | Problem | Likely cause / fix |
 |---|---|
-| Claude says it can't see Higgsfield | Connector not turned on in this chat (+ → Connectors → Higgsfield on) |
+| Claude says it can't see Higgsfield | Connector not turned on for the conversation (Connectors → Higgsfield on) |
 | "No credits" / generation refused | Free plan (0 credits) or balance spent — check balance, upgrade plan |
 | Host face changes between reels | Soul ID missing from the prompt, or different Soul per reel — use one Soul ID for the whole batch |
 | Jobs seem to run one at a time | Normal. Credit-based Magi-2 runs one job at a time by default; higher concurrency is Enterprise only |
-| "3-day trial / 75% off" | Unverified creator claim — see README.md. Do not rely on it; check your own Higgsfield account for what you're actually offered |
+| Trial / discount offers | Promotional terms vary — see README.md. Check your own Higgsfield account for what you're actually offered |

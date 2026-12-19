@@ -14,9 +14,9 @@ the cost first.
 
 - The user wants an AI-host (recurring-face) reel or a set of them.
 - The user wants to test which hook works for a niche.
-- The user says "generate 8 reels in parallel", "AI host reels", or pastes
-  the reel prompt: "Generate 8 AI-host Reels in parallel, each with a
-  different hook, use higgsfield".
+- The user says "generate 8 reels in parallel" or "AI host reels", or
+  pastes a batch prompt such as "Generate 8 AI-host Reels in parallel,
+  each with a different hook, use higgsfield".
 
 ## When NOT to use
 
@@ -152,7 +152,7 @@ python3 scripts/plan_batch.py --config configs/example-batch.json
 
 ## Files in this project
 
-- `README.md` — reel claims vs verified reality, setup, costs, next steps
+- `README.md` — pricing and platform constraints, setup, costs, next steps
 - `SETUP.md` — MCP/CLI connect, Soul host creation, tracking
 - `SKILL.md` — this file (drop into Claude as a skill)
 - `prompts/8-hooks.md` — the 8 hook archetypes + worked examples
