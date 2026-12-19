@@ -1,8 +1,8 @@
 # Setup — AI Host Reels (Higgsfield Magi-2 + Claude)
 
 Paper/dry-run only in this repo. Nothing here logs in, signs up, or
-generates. The steps below are what **Pat does himself** — the Higgsfield
-account and paid plan are the only blocker.
+generates. The steps below are manual setup steps; a Higgsfield
+account with a paid plan is required before any generation.
 
 ## 0. What you need
 
