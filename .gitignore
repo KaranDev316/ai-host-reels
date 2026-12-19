@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+*.log
+# Personal batch configs and tracking data (example config is tracked)
+configs/*.local.json
+tracking.csv

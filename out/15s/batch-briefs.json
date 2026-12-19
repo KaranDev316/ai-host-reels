@@ -1,0 +1,172 @@
+{
+  "batch": "example-batch-ai-tools-small-business",
+  "niche": "AI tools for small business owners",
+  "host": {
+    "description": "Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office",
+    "name": "Ava",
+    "soul_id": null,
+    "voice_note": "Soul ID goes here once the host character is created in Higgsfield (see SETUP.md step 3). Same Soul ID for every reel in this batch so the host looks identical."
+  },
+  "cost_estimate": {
+    "reels": 8,
+    "seconds_per_reel": 15,
+    "total_seconds": 120,
+    "api_usd": 9.6,
+    "web_credits": 300.0,
+    "web_usd_plus_plan": 14.75
+  },
+  "briefs": [
+    {
+      "reel": 1,
+      "archetype": "contrarian claim",
+      "hook_line": "Stop hiring a social media manager. This free AI workflow does the job.",
+      "host_line": "Most small businesses don't need a full-time hire \u2014 they need one good system. Here's the one I use.",
+      "visual": "Host at desk, phone screen showing a content calendar, dismissive hand wave at a stack of resumes",
+      "actions": [
+        "host shakes head and waves hand dismissively",
+        "host taps phone screen showing calendar"
+      ],
+      "camera_move": "slow push-in",
+      "cta": "Comment TOOLS and I'll send the list.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host at desk, phone screen showing a content calendar, dismissive hand wave at a stack of resumes. Host says: \"Most small businesses don't need a full-time hire \u2014 they need one good system. Here's the one I use.\" Actions (in order): host shakes head and waves hand dismissively; host taps phone screen showing calendar. Camera: slow push-in. On-screen hook text: \"Stop hiring a social media manager. This free AI workflow does the job.\""
+    },
+    {
+      "reel": 2,
+      "archetype": "number / result",
+      "hook_line": "I saved 11 hours a week with 3 AI tools. Here's exactly which ones.",
+      "host_line": "Eleven hours. That's a whole extra workday, every single week \u2014 and it cost me less than lunch.",
+      "visual": "Host holds up three fingers, then points to a weekly planner with hours crossed out",
+      "actions": [
+        "host holds up three fingers",
+        "host points to planner with crossed-out hours"
+      ],
+      "camera_move": "slow push-in",
+      "cta": "Follow for tool #2 tomorrow.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host holds up three fingers, then points to a weekly planner with hours crossed out. Host says: \"Eleven hours. That's a whole extra workday, every single week \u2014 and it cost me less than lunch.\" Actions (in order): host holds up three fingers; host points to planner with crossed-out hours. Camera: slow push-in. On-screen hook text: \"I saved 11 hours a week with 3 AI tools. Here's exactly which ones.\""
+    },
+    {
+      "reel": 3,
+      "archetype": "mistake",
+      "hook_line": "The #1 mistake small businesses make with AI \u2014 and it's costing you customers.",
+      "host_line": "If your AI sounds like a robot, your customers can tell. Fix this one thing first.",
+      "visual": "Host looks at a laptop, winces, then turns to camera with a knowing look",
+      "actions": [
+        "host winces at laptop screen",
+        "host turns to camera and raises one finger"
+      ],
+      "camera_move": "static with slight tilt up",
+      "cta": "Save this before you set up your next chatbot.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host looks at a laptop, winces, then turns to camera with a knowing look. Host says: \"If your AI sounds like a robot, your customers can tell. Fix this one thing first.\" Actions (in order): host winces at laptop screen; host turns to camera and raises one finger. Camera: static with slight tilt up. On-screen hook text: \"The #1 mistake small businesses make with AI \u2014 and it's costing you customers.\""
+    },
+    {
+      "reel": 4,
+      "archetype": "question",
+      "hook_line": "What if your shop answered every customer in 10 seconds \u2014 even at 2am?",
+      "host_line": "That's not a fantasy. That's a $20 tool doing the night shift for you.",
+      "visual": "Host glances at a clock showing 2am, then smiles as phone notifications pop up",
+      "actions": [
+        "host glances at wall clock",
+        "host smiles as phone lights up with notifications"
+      ],
+      "camera_move": "slow dolly right",
+      "cta": "Comment NIGHT and I'll show you the setup.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host glances at a clock showing 2am, then smiles as phone notifications pop up. Host says: \"That's not a fantasy. That's a $20 tool doing the night shift for you.\" Actions (in order): host glances at wall clock; host smiles as phone lights up with notifications. Camera: slow dolly right. On-screen hook text: \"What if your shop answered every customer in 10 seconds \u2014 even at 2am?\""
+    },
+    {
+      "reel": 5,
+      "archetype": "story",
+      "hook_line": "A bakery owner told me AI would never work for her. Then she tried this.",
+      "host_line": "She went from answering DMs at midnight to selling out by noon. Same bakery, same owner.",
+      "visual": "Host tells the story to camera, then cuts to a warm shot of a bakery counter with fresh bread",
+      "actions": [
+        "host leans in and tells the story",
+        "host gestures toward bakery counter"
+      ],
+      "camera_move": "slow push-in",
+      "cta": "Share this with a business owner who needs it.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host tells the story to camera, then cuts to a warm shot of a bakery counter with fresh bread. Host says: \"She went from answering DMs at midnight to selling out by noon. Same bakery, same owner.\" Actions (in order): host leans in and tells the story; host gestures toward bakery counter. Camera: slow push-in. On-screen hook text: \"A bakery owner told me AI would never work for her. Then she tried this.\""
+    },
+    {
+      "reel": 6,
+      "archetype": "demo",
+      "hook_line": "Watch me turn one photo into a full product video in 30 seconds.",
+      "host_line": "One photo in, one video out. No camera, no editing, no excuses left.",
+      "visual": "Host holds up a phone showing a product photo, then the screen morphs into a moving video",
+      "actions": [
+        "host holds phone up to camera",
+        "host swipes and the photo becomes video on screen"
+      ],
+      "camera_move": "static",
+      "cta": "Try it and tag me in your first video.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host holds up a phone showing a product photo, then the screen morphs into a moving video. Host says: \"One photo in, one video out. No camera, no editing, no excuses left.\" Actions (in order): host holds phone up to camera; host swipes and the photo becomes video on screen. Camera: static. On-screen hook text: \"Watch me turn one photo into a full product video in 30 seconds.\""
+    },
+    {
+      "reel": 7,
+      "archetype": "myth-bust",
+      "hook_line": "Myth: AI tools are only for tech companies. Wrong \u2014 here's the proof.",
+      "host_line": "Plumbers, salons, cafes \u2014 the least 'techy' businesses are getting the biggest wins.",
+      "visual": "Host crosses arms in an X, then counts off three local business types on fingers",
+      "actions": [
+        "host makes an X with both arms",
+        "host counts three business types on fingers"
+      ],
+      "camera_move": "slow push-in",
+      "cta": "Comment your business type and I'll name your tool.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host crosses arms in an X, then counts off three local business types on fingers. Host says: \"Plumbers, salons, cafes \u2014 the least 'techy' businesses are getting the biggest wins.\" Actions (in order): host makes an X with both arms; host counts three business types on fingers. Camera: slow push-in. On-screen hook text: \"Myth: AI tools are only for tech companies. Wrong \u2014 here's the proof.\""
+    },
+    {
+      "reel": 8,
+      "archetype": "prediction",
+      "hook_line": "In 12 months, every small business will have an AI host. Here's how to be first.",
+      "host_line": "The ones who start now look like geniuses in a year. The ones who wait look like everyone else.",
+      "visual": "Host looks to the horizon, then turns back to camera with a confident smile",
+      "actions": [
+        "host looks off into the distance",
+        "host turns back to camera and nods confidently"
+      ],
+      "camera_move": "slow crane up",
+      "cta": "Follow \u2014 I'm posting one AI tool a day this month.",
+      "duration_seconds": 15,
+      "aspect_ratio": "9:16",
+      "model": "Magi-2",
+      "resolution": "1080p",
+      "sound": true,
+      "magi2_prompt": "Vertical 9:16 video, 1080p, sound on. Friendly AI host, late 20s, warm and direct, talking to camera in a bright modern home office. Scene: Host looks to the horizon, then turns back to camera with a confident smile. Host says: \"The ones who start now look like geniuses in a year. The ones who wait look like everyone else.\" Actions (in order): host looks off into the distance; host turns back to camera and nods confidently. Camera: slow crane up. On-screen hook text: \"In 12 months, every small business will have an AI host. Here's how to be first.\""
+    }
+  ]
+}
