@@ -8,4 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/plan_batch.py --config configs/example-batch.json --check
+      - name: Planner check (all shipped example configs)
+        run: |
+          for config in configs/example-batch.json configs/fitness-coach-15s.json configs/local-restaurant-30s.json; do
+            python scripts/plan_batch.py --config "$config" --check
+          done
+      - name: Cost calculator examples
+        run: |
+          python scripts/cost_estimate.py --config configs/example-batch.json
+          python scripts/cost_estimate.py --config configs/fitness-coach-15s.json --batches-per-week 7 --rerun-buffer 0.25
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v

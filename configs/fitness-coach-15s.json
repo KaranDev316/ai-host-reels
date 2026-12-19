@@ -1,0 +1,126 @@
+{
+    "batch_name": "example-fitness-coach-15s",
+    "defaults": {
+        "actions_per_clip": 2,
+        "aspect_ratio": "9:16",
+        "camera_move": "slow push-in",
+        "duration_seconds": 15,
+        "model": "Magi-2",
+        "resolution": "1080p",
+        "sound": true
+    },
+    "hooks": [
+        {
+            "actions": [
+                "host shakes head at a gym bag",
+                "host unrolls the yoga mat"
+            ],
+            "archetype": "contrarian claim",
+            "camera_move": "slow push-in",
+            "cta": "Save this for your first ten minutes.",
+            "hook_line": "You do not need an hour at the gym to get started.",
+            "host_line": "Start with ten focused minutes you will actually repeat. Consistency beats intensity you quit.",
+            "reel": 1,
+            "visual": "Host beside a yoga mat, a wall clock visible behind her"
+        },
+        {
+            "actions": [
+                "host holds up three fingers",
+                "host points to a simple timer on a phone"
+            ],
+            "archetype": "number / result",
+            "camera_move": "static",
+            "cta": "Comment START for the written routine.",
+            "hook_line": "Three moves, fifteen minutes, no equipment.",
+            "host_line": "Squat, wall push-up, march in place. One minute each, rest, then repeat.",
+            "reel": 2,
+            "visual": "Host counts three moves on her fingers in a living room"
+        },
+        {
+            "actions": [
+                "host winces and rubs one shoulder",
+                "host does slow arm circles and smiles"
+            ],
+            "archetype": "mistake",
+            "camera_move": "slow dolly right",
+            "cta": "Save this before your next session.",
+            "hook_line": "The beginner mistake that makes workouts feel harder than they are.",
+            "host_line": "Skipping the warm-up. Two easy minutes first makes everything after it smoother.",
+            "reel": 3,
+            "visual": "Host winces, then demonstrates gentle arm circles"
+        },
+        {
+            "actions": [
+                "host taps a calendar block on a laptop",
+                "host stands and stretches"
+            ],
+            "archetype": "question",
+            "camera_move": "slow push-in",
+            "cta": "Share this with a busy friend.",
+            "hook_line": "What if your workout fit between two meetings?",
+            "host_line": "Block fifteen minutes like a meeting. Future you will thank present you.",
+            "reel": 4,
+            "visual": "Host glances at a laptop calendar, then stands up from a desk"
+        },
+        {
+            "actions": [
+                "host leans in to tell the story",
+                "host gestures toward walking shoes"
+            ],
+            "archetype": "story",
+            "camera_move": "static with slight tilt up",
+            "cta": "Follow for week two of the plan.",
+            "hook_line": "A desk worker asked me where to begin. We started with walks.",
+            "host_line": "No overhaul, no guilt. A short walk after lunch, then we built from there.",
+            "reel": 5,
+            "visual": "Host tells the story to camera, walking shoes by the door"
+        },
+        {
+            "actions": [
+                "host sits down slowly",
+                "host stands up with arms crossed"
+            ],
+            "archetype": "demo",
+            "camera_move": "static",
+            "cta": "Try five slow reps and tell me how it felt.",
+            "hook_line": "Watch a chair become your whole gym.",
+            "host_line": "Sit, stand, repeat slowly. That is a real lower-body exercise, no gear needed.",
+            "reel": 6,
+            "visual": "Host beside a sturdy chair demonstrating a sit-to-stand"
+        },
+        {
+            "actions": [
+                "host crosses arms in an X",
+                "host nods confidently at camera"
+            ],
+            "archetype": "myth-bust",
+            "camera_move": "slow push-in",
+            "cta": "Comment HOME for more no-equipment ideas.",
+            "hook_line": "Myth: home workouts do not count.",
+            "host_line": "Your muscles cannot tell where you are. Effort and progression are what count.",
+            "reel": 7,
+            "visual": "Host makes an X with both arms in a living room"
+        },
+        {
+            "actions": [
+                "host looks toward the window",
+                "host turns back and gives a thumbs up"
+            ],
+            "archetype": "prediction",
+            "camera_move": "slow crane up",
+            "cta": "Follow for one short routine a day.",
+            "hook_line": "In a year, short home sessions will be the default for beginners.",
+            "host_line": "The best routine is the one that survives a busy week. Start building yours now.",
+            "reel": 8,
+            "visual": "Host looks toward a bright window, then back to camera"
+        }
+    ],
+    "host": {
+        "description": "Friendly AI fitness host in athletic wear, talking to camera in a bright living room with a yoga mat",
+        "name": "Maya",
+        "soul_id": null,
+        "voice_note": "Soul ID goes here once the host character is created in Higgsfield (see SETUP.md step 3)."
+    },
+    "niche": "beginner home fitness for busy adults",
+    "note": "EXAMPLE niche only \u2014 swap in your chosen niche before running a real batch. Health claims in your own hooks are your responsibility to verify."
+}

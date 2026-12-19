@@ -1,0 +1,126 @@
+{
+    "batch_name": "example-local-restaurant-30s",
+    "defaults": {
+        "actions_per_clip": 2,
+        "aspect_ratio": "9:16",
+        "camera_move": "slow dolly right",
+        "duration_seconds": 30,
+        "model": "Magi-2",
+        "resolution": "1080p",
+        "sound": true
+    },
+    "hooks": [
+        {
+            "actions": [
+                "host waves off a formal dining room photo",
+                "host pulls out the corner chair invitingly"
+            ],
+            "archetype": "contrarian claim",
+            "camera_move": "slow dolly right",
+            "cta": "Book the corner table this week.",
+            "hook_line": "The best seat in the neighborhood is not the fanciest one.",
+            "host_line": "It is the corner table where the soup arrives hot and nobody rushes you. Come see why regulars claim it first.",
+            "reel": 1,
+            "visual": "Host gestures toward a cozy corner table with a steaming bowl"
+        },
+        {
+            "actions": [
+                "host holds up three fingers",
+                "host presents the lemon tart to camera"
+            ],
+            "archetype": "number / result",
+            "camera_move": "slow push-in",
+            "cta": "Comment MENU and we will send the full list.",
+            "hook_line": "Three dishes our regulars order on repeat.",
+            "host_line": "The tomato soup, the herb chicken, and the lemon tart. Simple food, done carefully, every single day.",
+            "reel": 2,
+            "visual": "Host counts three dishes as each plate appears on the counter"
+        },
+        {
+            "actions": [
+                "host shakes head at an empty soup bowl",
+                "host ladles soup and smiles"
+            ],
+            "archetype": "mistake",
+            "camera_move": "static with slight tilt up",
+            "cta": "Save this for your next visit.",
+            "hook_line": "Ordering mistake: skipping the soup course.",
+            "host_line": "Our soup changes with the market each morning. It is the fastest way to taste what is in season.",
+            "reel": 3,
+            "visual": "Host lifts a ladle from a soup pot, steam rising"
+        },
+        {
+            "actions": [
+                "host writes a special on the chalkboard",
+                "host opens the oven to reveal bread"
+            ],
+            "archetype": "question",
+            "camera_move": "slow push-in",
+            "cta": "Follow for tomorrow morning's special.",
+            "hook_line": "What does a neighborhood kitchen do at 6am?",
+            "host_line": "Bread in the oven, stock on the stove, and the day's specials on the chalkboard. That is our morning.",
+            "reel": 4,
+            "visual": "Host in a quiet kitchen at dawn, chalkboard behind him"
+        },
+        {
+            "actions": [
+                "host leans in to tell the story",
+                "host gestures toward the candlelit table"
+            ],
+            "archetype": "story",
+            "camera_move": "slow dolly right",
+            "cta": "Share this with someone you owe a dinner.",
+            "hook_line": "A couple celebrated their first date here. Ten years later, same table.",
+            "host_line": "They still order the same two dishes. Some places just become part of a family's story.",
+            "reel": 5,
+            "visual": "Host tells the story beside a table set for two with candles"
+        },
+        {
+            "actions": [
+                "host dusts sugar over the tart",
+                "host lifts the finished tart toward camera"
+            ],
+            "archetype": "demo",
+            "camera_move": "static",
+            "cta": "Try one this weekend.",
+            "hook_line": "Watch a lemon tart get its finishing touch.",
+            "host_line": "A dusting of sugar, a quick torch, and it is ready. Thirty seconds from counter to table.",
+            "reel": 6,
+            "visual": "Close view of a lemon tart on the pass as the host finishes it"
+        },
+        {
+            "actions": [
+                "host crosses arms in an X",
+                "host points to the weekly specials board"
+            ],
+            "archetype": "myth-bust",
+            "camera_move": "slow push-in",
+            "cta": "Comment SPECIALS for this week's board.",
+            "hook_line": "Myth: a small menu means fewer choices.",
+            "host_line": "A small menu means every dish gets attention. Ours changes weekly, so there is always something new.",
+            "reel": 7,
+            "visual": "Host holds a short printed menu, then flips to a specials board"
+        },
+        {
+            "actions": [
+                "host looks out the window",
+                "host turns back and nods confidently"
+            ],
+            "archetype": "prediction",
+            "camera_move": "slow crane up",
+            "cta": "Follow \u2014 new specials every week.",
+            "hook_line": "This year, neighborhood tables will beat big nights out.",
+            "host_line": "Good food, familiar faces, a short walk home. That is the night out people keep choosing.",
+            "reel": 8,
+            "visual": "Host looks out the restaurant window at the evening street, then back to camera"
+        }
+    ],
+    "host": {
+        "description": "Warm AI restaurant host in an apron, talking to camera inside a cozy dining room",
+        "name": "Leo",
+        "soul_id": null,
+        "voice_note": "Soul ID goes here once the host character is created in Higgsfield (see SETUP.md step 3)."
+    },
+    "niche": "a neighborhood restaurant introducing its menu",
+    "note": "EXAMPLE niche only \u2014 swap in your chosen niche before running a real batch. Menu items and prices in your own hooks must match what you actually serve."
+}

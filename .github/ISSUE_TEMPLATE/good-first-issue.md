@@ -11,5 +11,11 @@ labels: good first issue
 ## Reproduce / verify
 
 <!-- The exact command to run and the output that shows it works.
-     Remember: paper only, no raw market data in commits, and report
-     in-sample vs out-of-sample separately for any new method. -->
+     Remember: the planner stays offline with no API key and no
+     spend, example configs keep `soul_id: null`, and any pricing
+     claim needs an official source and the date it was checked. -->
+
+```bash
+python3 scripts/plan_batch.py --config configs/example-batch.json --check
+python3 -m unittest discover -s tests -v
+```
