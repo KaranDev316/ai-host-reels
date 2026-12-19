@@ -1,19 +1,19 @@
-# 8 Hook Archetypes — Testable, One Per Reel
+# 8 Hook Archetypes: Testable, One Per Reel
 
 How to use this file: pick a niche, fill in one hook per archetype, and run
 `scripts/plan_batch.py` to turn them into Magi-2 prompt skeletons with a cost
 estimate. Each hook is designed to be **testable**: same host, same niche,
-same length — only the hook changes, so the winner is the hook, not the
+same length, only the hook changes, so the winner is the hook, not the
 production.
 
 Rules for every hook:
-- The hook line is the first 1–2 seconds. If it doesn't stop the scroll, the rest doesn't matter.
-- One claim per reel. One scene, 1–2 actions, 1 camera move (Magi-2 prompting guidance).
-- 9:16, 1080p, sound on. Duration 4–30s (10s is the cheap default for testing).
+- The hook line is the first 1-2 seconds. If it doesn't stop the scroll, the rest doesn't matter.
+- One claim per reel. One scene, 1-2 actions, 1 camera move (Magi-2 prompting guidance).
+- 9:16, 1080p, sound on. Duration 4-30s (10s is the cheap default for testing).
 - The CTA is spoken or on-screen, never both at once.
 
 `[NICHE]` is a placeholder everywhere below. The worked example batch uses
-**"AI tools for small business owners"** — that is an EXAMPLE only, chosen
+**"AI tools for small business owners"**: that is an EXAMPLE only, chosen
 as a worked example. Swap in your own niche
 before running a real batch.
 
@@ -25,9 +25,9 @@ before running a real batch.
 |---|---|
 | Archetype | _one of the 8 below_ |
 | Hook line | _the exact first words on screen / spoken_ |
-| Host line | _the 1–2 sentence payoff the host says_ |
+| Host line | _the 1-2 sentence payoff the host says_ |
 | Visual | _what the host is doing / what's in frame_ |
-| Actions (1–2) | _1. … 2. …_ |
+| Actions (1-2) | _1. … 2. …_ |
 | Camera move (1) | _slow push-in / static / dolly right / crane up / tilt up_ |
 | Duration | _10s (default test length)_ |
 | CTA | _one clear next step_ |
@@ -47,19 +47,19 @@ Magi-2 prompt skeleton pattern (all hooks):
 **Why it works:** contradicts what the viewer believes, so they stay to see the proof.
 
 - **Hook line:** "Stop [doing the obvious thing in your niche]. [The opposite] works better."
-- **Host line:** One sentence that reframes the problem — the old way costs time/money, the new way is one system.
+- **Host line:** One sentence that reframes the problem, the old way costs time/money, the new way is one system.
 - **Visual:** Host at a desk, dismissing the "old way" with a hand wave, phone or screen showing the new way.
 - **Actions:** 1. Host shakes head / waves hand dismissively. 2. Host taps phone or screen showing the alternative.
 - **Camera move:** slow push-in.
 - **Duration:** 10s.
 - **CTA:** "Comment [KEYWORD] and I'll send the list."
 
-**Worked example — AI tools for small business owners:**
+**Worked example, AI tools for small business owners:**
 > "Stop hiring a social media manager. This free AI workflow does the job."
 
 ## 2. Number / result
 
-**Why it works:** a specific number is a proof claim — the viewer watches to audit it.
+**Why it works:** a specific number is a proof claim, the viewer watches to audit it.
 
 - **Hook line:** "I saved [X hours / $Y] with [N] [tools / steps]. Here's exactly which ones."
 - **Host line:** Translate the number into something felt ("that's a whole extra workday") and name the cost.
@@ -76,7 +76,7 @@ Magi-2 prompt skeleton pattern (all hooks):
 
 **Why it works:** fear of doing it wrong is stronger than hope of doing it right.
 
-- **Hook line:** "The #1 mistake [your audience] makes with [topic] — and it's costing you [customers / money / time]."
+- **Hook line:** "The #1 mistake [your audience] makes with [topic], and it's costing you [customers / money / time]."
 - **Host line:** Name the mistake in plain words, then the one fix.
 - **Visual:** Host looks at a laptop/screen, winces, then turns to camera.
 - **Actions:** 1. Host winces at the screen. 2. Host turns to camera, raises one finger.
@@ -85,13 +85,13 @@ Magi-2 prompt skeleton pattern (all hooks):
 - **CTA:** "Save this before you [do the thing]."
 
 **Worked example:**
-> "The #1 mistake small businesses make with AI — and it's costing you customers."
+> "The #1 mistake small businesses make with AI, and it's costing you customers."
 
 ## 4. Question
 
 **Why it works:** a question the viewer has already asked themselves makes them wait for the answer.
 
-- **Hook line:** "What if [desirable outcome that sounds impossible] — even [worst-case condition]?"
+- **Hook line:** "What if [desirable outcome that sounds impossible], even [worst-case condition]?"
 - **Host line:** "That's not a fantasy. That's a [cheap tool / simple setup] doing the [job] for you."
 - **Visual:** Host glances at a clock or the "impossible" condition, then smiles as the result appears on a phone.
 - **Actions:** 1. Host glances at clock/condition. 2. Host smiles as phone lights up with notifications.
@@ -100,7 +100,7 @@ Magi-2 prompt skeleton pattern (all hooks):
 - **CTA:** "Comment [KEYWORD] and I'll show you the setup."
 
 **Worked example:**
-> "What if your shop answered every customer in 10 seconds — even at 2am?"
+> "What if your shop answered every customer in 10 seconds, even at 2am?"
 
 ## 5. Story
 
@@ -119,7 +119,7 @@ Magi-2 prompt skeleton pattern (all hooks):
 
 ## 6. Demo
 
-**Why it works:** showing beats telling — the viewer watches to see if it really works.
+**Why it works:** showing beats telling, the viewer watches to see if it really works.
 
 - **Hook line:** "Watch me turn [one simple input] into [impressive output] in [N] seconds."
 - **Host line:** "One [input] in, one [output] out. No [expensive thing], no [hard thing], no excuses left."
@@ -134,9 +134,9 @@ Magi-2 prompt skeleton pattern (all hooks):
 
 ## 7. Myth-bust
 
-**Why it works:** it gives the viewer permission — "this is for people like me, too."
+**Why it works:** it gives the viewer permission, "this is for people like me, too."
 
-- **Hook line:** "Myth: [topic] is only for [exclusive group]. Wrong — here's the proof."
+- **Hook line:** "Myth: [topic] is only for [exclusive group]. Wrong, here's the proof."
 - **Host line:** Name three ordinary, non-"techy" examples who are already winning.
 - **Visual:** Host crosses arms in an X, then counts off the three examples on fingers.
 - **Actions:** 1. Host makes an X with both arms. 2. Host counts three examples on fingers.
@@ -145,11 +145,11 @@ Magi-2 prompt skeleton pattern (all hooks):
 - **CTA:** "Comment your [business type / situation] and I'll name your [tool / next step]."
 
 **Worked example:**
-> "Myth: AI tools are only for tech companies. Wrong — here's the proof."
+> "Myth: AI tools are only for tech companies. Wrong, here's the proof."
 
 ## 8. Prediction
 
-**Why it works:** FOMO with a deadline — early adopters look smart, late ones look ordinary.
+**Why it works:** FOMO with a deadline, early adopters look smart, late ones look ordinary.
 
 - **Hook line:** "In [12 months / next year], every [audience] will have [thing]. Here's how to be first."
 - **Host line:** "The ones who start now look like geniuses in a year. The ones who wait look like everyone else."
@@ -157,7 +157,7 @@ Magi-2 prompt skeleton pattern (all hooks):
 - **Actions:** 1. Host looks off into the distance. 2. Host turns back to camera and nods confidently.
 - **Camera move:** slow crane up.
 - **Duration:** 10s.
-- **CTA:** "Follow — I'm posting one [thing] a day this month."
+- **CTA:** "Follow, I'm posting one [thing] a day this month."
 
 **Worked example:**
 > "In 12 months, every small business will have an AI host. Here's how to be first."
@@ -166,8 +166,8 @@ Magi-2 prompt skeleton pattern (all hooks):
 
 ## Scoring the test
 
-After posting (manually — posting is NOT automated), log each reel in
-`tracking.csv` (see SETUP.md) and compare after 48–72 hours. Score on
+After posting (manually, posting is NOT automated), log each reel in
+`tracking.csv` (see SETUP.md) and compare after 48-72 hours. Score on
 **saves + follows per 1,000 views** first (intent signals), views second
 (reach), likes last (weakest signal). The winning archetype gets the next
 batch: 4 variations of the winner + 4 new hooks.

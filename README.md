@@ -6,7 +6,7 @@ you spend anything on generation.
 ## The problem
 
 Testing which hook works means generating several clips with the same
-AI host — and generation is billed per second. Without a plan it is
+AI host, and generation is billed per second. Without a plan it is
 easy to overspend, use a duration or aspect ratio the model does not
 accept, drift the host's look between clips, or discover the real
 weekly bill only after the credits are gone.
@@ -14,13 +14,13 @@ weekly bill only after the credits are gone.
 This repo plans a batch of 8 reels first: one host, 8 distinct hook
 archetypes, a prompt skeleton per clip, validation against the model
 limits, and a per-clip / per-batch / per-week cost estimate. You
-confirm the plan and the price, and only then generate — manually,
+confirm the plan and the price, and only then generate, manually,
 through a paid Higgsfield plan (Magi-2 via the Higgsfield MCP
 connector in Claude; see [SETUP.md](SETUP.md)).
 
 **Planner only.** Nothing in this repo logs in, signs up, spends
 money, or generates video. Both scripts make no network calls and
-need no API key. Python 3 standard library only — nothing to install.
+need no API key. Python 3 standard library only, nothing to install.
 
 ## Quickstart (30 seconds, $0)
 
@@ -42,16 +42,16 @@ Real output of the first two commands above:
 
 ```text
 CHECK PASSED: 8 reels, all durations 4-30s, aspect 9:16, 1-2 actions each, 1 camera move each.
-DRY RUN — nothing generated, nothing spent (niche: AI tools for small business owners)
+DRY RUN, nothing generated, nothing spent (niche: AI tools for small business owners)
 Host: Ava | Model: Magi-2 1080p 9:16, sound on
 
   Reel 1 [contrarian claim] (10s): Stop hiring a social media manager. This free AI workflow does the job.
   Reel 2 [number / result] (10s): I saved 11 hours a week with 3 AI tools. Here's exactly which ones.
-  Reel 3 [mistake] (10s): The #1 mistake small businesses make with AI — and it's costing you customers.
-  Reel 4 [question] (10s): What if your shop answered every customer in 10 seconds — even at 2am?
+  Reel 3 [mistake] (10s): The #1 mistake small businesses make with AI, and it's costing you customers.
+  Reel 4 [question] (10s): What if your shop answered every customer in 10 seconds, even at 2am?
   Reel 5 [story] (10s): A bakery owner told me AI would never work for her. Then she tried this.
   Reel 6 [demo] (10s): Watch me turn one photo into a full product video in 30 seconds.
-  Reel 7 [myth-bust] (10s): Myth: AI tools are only for tech companies. Wrong — here's the proof.
+  Reel 7 [myth-bust] (10s): Myth: AI tools are only for tech companies. Wrong, here's the proof.
   Reel 8 [prediction] (10s): In 12 months, every small business will have an AI host. Here's how to be first.
 
 Cost for 8 x 10s = 80s:
@@ -70,28 +70,28 @@ Next: connect Higgsfield to Claude (SETUP.md), then ask Claude for the cost and 
 
 ## Features
 
-- **Batch validation (`--check`)** — exactly 8 reels, all 8 hook
+- **Batch validation (`--check`)**: exactly 8 reels, all 8 hook
   archetypes present and distinct, durations within the Magi-2
-  4–30s range, 9:16 aspect, 1–2 actions and exactly 1 camera move
+  4-30s range, 9:16 aspect, 1-2 actions and exactly 1 camera move
   per clip, non-empty hook and host lines, host and niche set.
-- **Prompt skeletons** — one Magi-2 prompt per clip (host, scene,
+- **Prompt skeletons**: one Magi-2 prompt per clip (host, scene,
   spoken line, ordered actions, camera move, on-screen hook text),
   with an optional Soul character ID for a consistent host face.
-- **Cost calculator** (`scripts/cost_estimate.py`) — prices each clip
+- **Cost calculator** (`scripts/cost_estimate.py`), prices each clip
   from its own duration (mixed-length batches included), with an
   optional re-run buffer and weekly projection.
 - **Three example configs** in different niches and formats (below),
   all passing `--check`.
-- **Hook library** (`prompts/8-hooks.md`) — the 8 archetypes with a
+- **Hook library** (`prompts/8-hooks.md`), the 8 archetypes with a
   fill-in template and worked examples.
 - **Claude skill + setup guide** (`SKILL.md`, `SETUP.md`) for the
   manual generation step after planning.
-- **Tests** — `python3 -m unittest discover -s tests -v` covers the
+- **Tests**: `python3 -m unittest discover -s tests -v` covers the
   cost math, every shipped config, and planner validation.
 
 ## Example configs
 
-All three are placeholders with `soul_id: null` — copy one, swap in
+All three are placeholders with `soul_id: null`, copy one, swap in
 your niche and host, and keep your real config out of version control
 (`configs/*.local.json` is gitignored).
 
@@ -108,7 +108,7 @@ python3 scripts/plan_batch.py --config configs/local-restaurant-30s.json --check
 
 ## Cost calculator
 
-Worked example — the fitness config at one batch a day, with a 25%
+Worked example, the fitness config at one batch a day, with a 25%
 buffer for clips that need a re-generation (a re-run is billed again):
 
 ```bash
@@ -116,9 +116,9 @@ python3 scripts/cost_estimate.py --config configs/fitness-coach-15s.json --batch
 ```
 
 ```text
-Cost estimate — example-fitness-coach-15s (beginner home fitness for busy adults)
+Cost estimate, example-fitness-coach-15s (beginner home fitness for busy adults)
 Rates checked 2026-12-19: API $0.08/sec; web 2.5 credits/sec; Plus $59 / 1,200 credits (~$0.04917/credit).
-Dry run — nothing generated, nothing spent.
+Dry run, nothing generated, nothing spent.
 
 Per clip:
   Reel 1: 15s | API $1.20 | web 37.5 credits (~$1.84 on Plus)
@@ -134,7 +134,7 @@ Batch (8 clips): 120s | API $9.60 | web 300.0 credits (~$14.75 on Plus)
 Batch + 25% re-run buffer: 150s | API $12.00 | web 375.0 credits (~$18.44 on Plus)
 Weekly (7 batch(es)/week, buffer included): 1050s | API $84.00 | web 2625.0 credits (~$129.06 on Plus)
 
-Re-check Higgsfield's pricing page before spending — rates and plan allowances change.
+Re-check Higgsfield's pricing page before spending, rates and plan allowances change.
 ```
 
 The math, step by step: 8 clips × 15s = 120s per batch. API track:
@@ -147,15 +147,15 @@ credit, that is ~**$14.75**. Add 25% for re-runs ($12.00 API), times
 
 Rates first verified 2026-12-02 and re-checked 2026-12-19 against
 Higgsfield's published Magi-2 pricing. Prices and plan allowances
-change — re-check before spending, and treat every figure here as a
+change, re-check before spending, and treat every figure here as a
 dated assumption, not a quote.
 
 | Topic | Facts (checked 2026-12-19) | Source |
 |---|---|---|
 | Cost | **Not free.** API $0.08/sec (10s = $0.80, 30s = $2.40). Web app 2.5 credits/sec (10s = 25 credits ≈ $1.23 on Plus $59/1,200 credits; 30s = 75 credits ≈ $3.69). Free plan has 0 credits and cannot generate. | [Higgsfield Magi-2 API reference](https://open.higgsfield.ai/models/sand/magi-2/text-to-video/api-reference), [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| Concurrency | Credit-based Magi-2 runs **one job at a time** by default; higher concurrency only on Enterprise. What Claude does is **orchestrate/queue** the 8 jobs — they render sequentially, not in parallel. | [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| Model | Magi-2 (Sand.ai) on Higgsfield: 4–30s, 1080p, 25fps, aspect ratios incl. 9:16, video + sound together. Soul characters are Higgsfield's recurring-face feature — one Soul ID per host keeps the face consistent. | [Higgsfield Magi-2 launch / access guide](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
-| Trial / discounts | **Do not budget on promotional claims.** No generally available trial or discount was confirmed on Higgsfield's pricing pages. Higgsfield's MCP guide mentions a 3-day trial for *eligible new users* in Claude — eligibility is unconfirmed for any given account, so check your own. | [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
+| Concurrency | Credit-based Magi-2 runs **one job at a time** by default; higher concurrency only on Enterprise. What Claude does is **orchestrate/queue** the 8 jobs, they render sequentially, not in parallel. | [Higgsfield: best ways to access Magi-2](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
+| Model | Magi-2 (Sand.ai) on Higgsfield: 4-30s, 1080p, 25fps, aspect ratios incl. 9:16, video + sound together. Soul characters are Higgsfield's recurring-face feature, one Soul ID per host keeps the face consistent. | [Higgsfield Magi-2 launch / access guide](https://higgsfield.ai/blog/best-ways-to-access-magi-2) |
+| Trial / discounts | **Do not budget on promotional claims.** No generally available trial or discount was confirmed on Higgsfield's pricing pages. Higgsfield's MCP guide mentions a 3-day trial for *eligible new users* in Claude, eligibility is unconfirmed for any given account, so check your own. | [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
 | Claude integration | MCP URL `https://mcp.higgsfield.ai/mcp`; Claude web/Desktop: Settings → Connectors → Add custom connector → sign in/authorise. No API key. Requires an active paid subscription; every generation deducts credits. | [Higgsfield help center](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent), [Higgsfield MCP guide](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) |
 
 Batch totals at those rates (web $ uses Plus, ~$0.04917/credit):
@@ -167,19 +167,19 @@ Batch totals at those rates (web $ uses Plus, ~$0.04917/credit):
 | 8 × 30s | **$19.20** | **600** | ~$29.50 |
 
 At one 8 × 10s batch a day that is $6.40/day on the API track
-($44.80/week), or 200 credits/day on the web track — 1,400 credits a
+($44.80/week), or 200 credits/day on the web track, 1,400 credits a
 week, more than the whole Plus monthly allowance of 1,200. Budget
 for it as a recurring bill, not a free tool.
 
 ## After planning: generation (manual, paid)
 
-1. Higgsfield account + paid plan — the free plan cannot generate.
+1. Higgsfield account + paid plan, the free plan cannot generate.
 2. Connect the Higgsfield MCP connector in Claude and test it
    ("What is my Higgsfield credit balance?").
 3. Create a Soul host character per account; note the Soul ID.
 4. Run the planner, confirm the cost, then generate from the briefs.
-5. Post manually — auto-posting is not part of this project. Log
-   results and score after 48–72 hours (saves + follows per 1,000
+5. Post manually, auto-posting is not part of this project. Log
+   results and score after 48-72 hours (saves + follows per 1,000
    views first), then double down on the winning hook.
 
 Full steps: [SETUP.md](SETUP.md). The Claude-side workflow:
@@ -242,4 +242,4 @@ secrets or real Soul IDs) and
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

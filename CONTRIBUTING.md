@@ -8,7 +8,7 @@ reel batches and estimates their cost. It does not generate video.
 - **Keep the planner free and offline.** `scripts/plan_batch.py` must
   make no network calls, need no API key, log in nowhere, and spend
   nothing. Generation happens later, manually, through a paid
-  Higgsfield plan — see SETUP.md.
+  Higgsfield plan, see SETUP.md.
 - **Keep the pricing disclosure honest.** Magi-2 generation is not
   free: API $0.08/sec and web 2.5 credits/sec, first verified
   2026-12-02 and re-checked 2026-12-19 (sources in README.md). If
@@ -32,10 +32,10 @@ python3 scripts/cost_estimate.py --config configs/example-batch.json
 python3 -m unittest discover -s tests -v
 ```
 
-The check must pass (8 reels, durations 4–30s, aspect 9:16, 1–2 actions
+The check must pass (8 reels, durations 4-30s, aspect 9:16, 1-2 actions
 each, 1 camera move each) for every shipped example config, and the
 unit tests must pass, before and after your change. CI runs both.
-Generated briefs under `out/` are examples — regenerate them with the
+Generated briefs under `out/` are examples, regenerate them with the
 planner rather than editing them by hand.
 
 ## Good first issues

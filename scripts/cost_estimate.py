@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cost_estimate.py — per-clip and batch cost math for a planned batch.
+"""cost_estimate.py, per-clip and batch cost math for a planned batch.
 
 Reads the same config JSON as scripts/plan_batch.py and prices every
 clip from its own duration (per-hook `duration_seconds`, falling back
@@ -8,7 +8,7 @@ correctly instead of assuming every clip is the same length.
 
 Like the planner, this script makes no network calls, needs no API
 key, and spends nothing. It only does arithmetic on dated rate
-assumptions (see below) — re-check current pricing before spending.
+assumptions (see below), re-check current pricing before spending.
 
 Usage:
   python3 scripts/cost_estimate.py --config configs/example-batch.json
@@ -26,7 +26,7 @@ from pathlib import Path
 # Higgsfield / Sand.ai Magi-2 rates, first verified 2026-12-02 and
 # re-checked 2026-12-19 against Higgsfield's published Magi-2 pricing
 # (API $0.08/sec; web app 2.5 credits/sec; Plus plan $59 for 1,200
-# credits). Prices and plan allowances change — treat these as
+# credits). Prices and plan allowances change: treat these as
 # assumptions to re-verify, not as a quote.
 API_RATE_USD_PER_SEC = 0.08
 WEB_CREDITS_PER_SEC = 2.5
@@ -131,12 +131,12 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
-    print(f"Cost estimate — {config.get('batch_name', 'batch')} "
+    print(f"Cost estimate, {config.get('batch_name', 'batch')} "
           f"({config.get('niche', 'no niche set')})")
     print(f"Rates checked {RATES_CHECKED}: API ${API_RATE_USD_PER_SEC:.2f}/sec; "
           f"web {WEB_CREDITS_PER_SEC} credits/sec; "
           f"Plus $59 / 1,200 credits (~${PLUS_CREDIT_USD:.5f}/credit).")
-    print("Dry run — nothing generated, nothing spent.")
+    print("Dry run, nothing generated, nothing spent.")
     print()
     print("Per clip:")
     for row in result["clips"]:
@@ -150,7 +150,7 @@ def main() -> int:
         print(f"Weekly ({args.batches_per_week:g} batch(es)/week, "
               f"buffer included): {_fmt(result['weekly_with_rerun_buffer'])}")
     print()
-    print("Re-check Higgsfield's pricing page before spending — "
+    print("Re-check Higgsfield's pricing page before spending, "
           "rates and plan allowances change.")
     return 0
 

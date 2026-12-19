@@ -1,4 +1,4 @@
-# Setup — AI Host Reels (Higgsfield Magi-2 + Claude)
+# Setup: AI Host Reels (Higgsfield Magi-2 + Claude)
 
 Paper/dry-run only in this repo. Nothing here logs in, signs up, or
 generates. The steps below are manual setup steps; a Higgsfield
@@ -9,9 +9,9 @@ account with a paid plan is required before any generation.
 - A Claude account (claude.ai / Claude Desktop, or Claude Code).
 - A Higgsfield account with an **active paid subscription**.
   The free plan has 0 credits and cannot generate Magi-2.
-- No API key is needed for the MCP route — it uses sign-in / OAuth.
+- No API key is needed for the MCP route, it uses sign-in / OAuth.
 
-## 1. Connect Higgsfield to Claude (MCP route — web / Desktop)
+## 1. Connect Higgsfield to Claude (MCP route: web / Desktop)
 
 1. Open claude.ai or Claude Desktop → **Settings → Connectors**.
 2. Click **Add custom connector**.
@@ -23,7 +23,7 @@ account with a paid plan is required before any generation.
 6. In a chat, open the **+** menu → **Connectors** and make sure
    Higgsfield is on.
 
-Test it — ask Claude:
+Test it, ask Claude:
 
 > What is my Higgsfield credit balance?
 
@@ -39,7 +39,7 @@ Notes:
 
 ## 2. Alternative: Claude Code (CLI route)
 
-If you use Claude Code, there is no Connectors menu — use the CLI:
+If you use Claude Code, there is no Connectors menu, use the CLI:
 
 ```bash
 npm i -g @higgsfield/cli
@@ -49,23 +49,23 @@ npx skills add higgsfield-ai/skills
 
 Then run `/mcp` in Claude Code to confirm Higgsfield is listed.
 (You can also add the MCP server directly with
-`claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`
-— treat that as a fallback; Higgsfield documents the CLI route.)
+`claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`,
+but treat that as a fallback; Higgsfield documents the CLI route.)
 
 ## 3. Create the Soul host character (one per account)
 
-Soul characters are Higgsfield's recurring-face / AI-host feature — the
+Soul characters are Higgsfield's recurring-face / AI-host feature, the
 same face across every reel, which is what makes an "AI host" work.
 
 1. In Higgsfield, create a Soul character for your host: upload
    reference photos of the host (front-facing, good light, varied
-   expressions — the more consistent the references, the more consistent
+   expressions, the more consistent the references, the more consistent
    the face).
 2. Give it a name (e.g. "Ava") and note down its **Soul ID**.
-3. Use that Soul ID in every prompt in the batch — that is what keeps
+3. Use that Soul ID in every prompt in the batch, that is what keeps
    the host looking like the same person from reel to reel.
 4. **One host per Instagram account.** If you run 8 accounts, create
-   8 Soul characters — do not reuse one host across accounts.
+   8 Soul characters, do not reuse one host across accounts.
 
 Put the Soul ID in your batch config (`configs/<batch>.json`,
 field `host.soul_id`) and re-run the planner so the prompts include it.
@@ -84,7 +84,7 @@ field `host.soul_id`) and re-run the planner so the prompts include it.
    **What that prompt actually does:** Claude writes 8 briefs (one per
    hook archetype), shows the cost, waits for your confirmation, then
    queues the 8 Magi-2 jobs. They run **one at a time** on Higgsfield's
-   side — "in parallel" here means Claude orchestrating the batch,
+   side, "in parallel" here means Claude orchestrating the batch,
    not 8 simultaneous renders.
 
 ## 5. Generate (cost first)
@@ -94,7 +94,7 @@ field `host.soul_id`) and re-run the planner so the prompts include it.
 2. Confirm explicitly. No confirmation = no generation.
 3. Clips arrive in the chat and in your Higgsfield Assets. Save each
    as `reel-0N-<archetype>.mp4` so you can match it to its hook later.
-4. If a job fails, note it — do not silently re-run it (a re-run costs
+4. If a job fails, note it, do not silently re-run it (a re-run costs
    again).
 
 ## 6. Post manually (no auto-posting)
@@ -118,8 +118,8 @@ Example row:
 ```
 
 Rules:
-- Log manually after posting — nothing here reads Instagram for you.
-- Wait **48–72 hours** after posting before scoring (early numbers lie).
+- Log manually after posting, nothing here reads Instagram for you.
+- Wait **48-72 hours** after posting before scoring (early numbers lie).
 - Score on **saves + follows per 1,000 views** first (intent signals),
   views second (reach), likes last (weakest signal).
 - Winner = highest saves+follows per 1,000 views. Next batch: 4
@@ -131,7 +131,7 @@ Rules:
 | Problem | Likely cause / fix |
 |---|---|
 | Claude says it can't see Higgsfield | Connector not turned on for the conversation (Connectors → Higgsfield on) |
-| "No credits" / generation refused | Free plan (0 credits) or balance spent — check balance, upgrade plan |
-| Host face changes between reels | Soul ID missing from the prompt, or different Soul per reel — use one Soul ID for the whole batch |
+| "No credits" / generation refused | Free plan (0 credits) or balance spent, check balance, upgrade plan |
+| Host face changes between reels | Soul ID missing from the prompt, or different Soul per reel, use one Soul ID for the whole batch |
 | Jobs seem to run one at a time | Normal. Credit-based Magi-2 runs one job at a time by default; higher concurrency is Enterprise only |
-| Trial / discount offers | Promotional terms vary — see README.md. Check your own Higgsfield account for what you're actually offered |
+| Trial / discount offers | Promotional terms vary, see README.md. Check your own Higgsfield account for what you're actually offered |

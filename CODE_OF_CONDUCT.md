@@ -9,7 +9,7 @@ discrimination, and personal attacks are not acceptable here.
 ## Expected behaviour
 
 - Be respectful and constructive in issues, pull requests, and reviews.
-- Critique code, configs, and claims — not people.
+- Critique code, configs, and claims, not people.
 - Keep pricing and capability claims honest and sourced (see
   CONTRIBUTING.md). Correct mistakes openly when they are pointed out.
 - Respect other contributors' time: search existing issues before
