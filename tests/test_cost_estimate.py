@@ -104,5 +104,39 @@ class ShippedConfigTests(unittest.TestCase):
                          plan_batch.PLUS_CREDIT_USD)
 
 
+class SpeechWarningTests(unittest.TestCase):
+    def test_shipped_configs_have_no_speech_warnings(self):
+        for relpath in CONFIGS:
+            with self.subTest(config=relpath):
+                config = load(relpath)
+                briefs = plan_batch.build_briefs(config, None)
+                self.assertEqual(plan_batch.speech_warnings(briefs), [])
+
+    def test_overlong_host_line_is_flagged(self):
+        config = load(CONFIGS[0])
+        # 40 words in a 10s clip is 4 words/sec, well over the
+        # 2.5 words/sec assumption, so it must be flagged.
+        config["hooks"][0]["host_line"] = " ".join(["word"] * 40)
+        briefs = plan_batch.build_briefs(config, None)
+        warnings = plan_batch.speech_warnings(briefs)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("Reel 1", warnings[0])
+        self.assertIn("40 words", warnings[0])
+        # A warning is not a validation error.
+        self.assertEqual(plan_batch.validate_briefs(briefs, config), [])
+
+    def test_line_at_the_limit_is_not_flagged(self):
+        config = load(CONFIGS[0])
+        # 25 words in 10s is exactly 2.5 words/sec.
+        config["hooks"][0]["host_line"] = " ".join(["word"] * 25)
+        briefs = plan_batch.build_briefs(config, None)
+        self.assertEqual(plan_batch.speech_warnings(briefs), [])
+
+    def test_shorter_duration_override_can_trigger_warning(self):
+        config = load(CONFIGS[0])
+        briefs = plan_batch.build_briefs(config, 4)
+        self.assertTrue(plan_batch.speech_warnings(briefs))
+
+
 if __name__ == "__main__":
     unittest.main()

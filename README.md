@@ -74,6 +74,10 @@ Next: connect Higgsfield to Claude (SETUP.md), then ask Claude for the cost and 
   archetypes present and distinct, durations within the Magi-2
   4-30s range, 9:16 aspect, 1-2 actions and exactly 1 camera move
   per clip, non-empty hook and host lines, host and niche set.
+  It also warns when a host line is likely too long to speak in
+  its clip, assuming 2.5 words per second (150 words per minute).
+  That is a warning, not an error, since a fast delivery can be
+  deliberate, but it should be a choice made before paying.
 - **Prompt skeletons**: one Magi-2 prompt per clip (host, scene,
   spoken line, ordered actions, camera move, on-screen hook text),
   with an optional Soul character ID for a consistent host face.
@@ -212,7 +216,7 @@ Full steps: [SETUP.md](SETUP.md). The Claude-side workflow:
       validation sensible for smaller batches.
 - [ ] A tracking template (`tracking.csv` header + scoring notes)
       shipped in the repo instead of described only in SETUP.md.
-- [ ] Planner warning when a host line is likely too long to speak
+- [x] Planner warning when a host line is likely too long to speak
       within the clip duration.
 - [ ] More example configs (other niches and durations) contributed
       with `--check` passing.

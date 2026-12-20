@@ -30,6 +30,11 @@ PLUS_CREDIT_USD = 59.0 / 1200        # Plus plan: $59/mo for 1,200 credits
 MIN_DURATION_S = 4
 MAX_DURATION_S = 30
 REQUIRED_ASPECT = "9:16"
+# Speech-rate assumption for the host-line warning: 150 words per
+# minute is a normal speaking pace, so 2.5 words per second. A line
+# above that pace is flagged as a warning, not an error, because a
+# fast delivery can be a deliberate choice.
+MAX_WORDS_PER_SECOND = 2.5
 
 HOOK_ARCHETYPES = [
     "contrarian claim",
@@ -133,6 +138,28 @@ def validate_briefs(briefs: list[dict], config: dict) -> list[str]:
     return errors
 
 
+def speech_warnings(briefs: list[dict]) -> list[str]:
+    """Flag host lines that are likely too long to speak in the clip.
+
+    Uses MAX_WORDS_PER_SECOND (150 words per minute). These are
+    warnings, not validation errors: the plan can still be valid if
+    a fast delivery is intended, but the overrun should be a choice,
+    not a surprise after paying for generation.
+    """
+    warnings = []
+    for b in briefs:
+        words = len(b["host_line"].split())
+        seconds = b["duration_seconds"]
+        if seconds > 0 and words > MAX_WORDS_PER_SECOND * seconds:
+            needed = words / MAX_WORDS_PER_SECOND
+            warnings.append(
+                f"Reel {b['reel']}: host line is {words} words for a "
+                f"{seconds}s clip, about {needed:.1f}s at "
+                f"{MAX_WORDS_PER_SECOND} words/sec. Shorten the line "
+                f"or lengthen the clip.")
+    return warnings
+
+
 def render_markdown(config: dict, briefs: list[dict], costs: dict) -> str:
     lines = [
         f"# Batch briefs, {config.get('batch_name', 'ai-host-reels')}",
@@ -194,6 +221,7 @@ def main() -> int:
     config = json.loads(Path(args.config).read_text())
     briefs = build_briefs(config, args.duration)
     errors = validate_briefs(briefs, config)
+    warnings = speech_warnings(briefs)
 
     if args.check:
         if errors:
@@ -203,12 +231,16 @@ def main() -> int:
             return 1
         print(f"CHECK PASSED: {len(briefs)} reels, all durations {MIN_DURATION_S}-{MAX_DURATION_S}s, "
               f"aspect {REQUIRED_ASPECT}, 1-2 actions each, 1 camera move each.")
+        for w in warnings:
+            print(f"  WARNING: {w}")
         return 0
 
     if errors:
         print("WARNING, problems found (run with --check for details):", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
+    for w in warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
 
     seconds = args.duration or briefs[0]["duration_seconds"]
     costs = cost_estimate(len(briefs), seconds)
