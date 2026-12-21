@@ -214,8 +214,8 @@ Full steps: [SETUP.md](SETUP.md). The Claude-side workflow:
 
 - [ ] Config option for batch sizes other than 8, keeping archetype
       validation sensible for smaller batches.
-- [ ] A tracking template (`tracking.csv` header + scoring notes)
-      shipped in the repo instead of described only in SETUP.md.
+- [x] A [tracking template](tracking-template.csv) with
+      [scoring notes](SETUP.md#7-track-which-hook-won).
 - [x] Planner warning when a host line is likely too long to speak
       within the clip duration.
 - [ ] More example configs (other niches and durations) contributed

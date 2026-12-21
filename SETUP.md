@@ -105,24 +105,31 @@ per account, and add the caption + hashtags there.
 
 ## 7. Track which hook won
 
-Create `tracking.csv` (in this folder or a spreadsheet) with this header:
+Copy [tracking-template.csv](tracking-template.csv) to `tracking.csv` or
+import it into a spreadsheet. Keep the template empty: only your local
+`tracking.csv` is ignored by Git. Use one row per reel:
+
+- `reel`: the reel number from the batch brief.
+- `hook`: the opening hook's name, such as `mistake`.
+- `views`, `likes`, `comments`, `saves`: the counts for that reel.
+- `follows`: new followers attributed to the reel, not the account total.
+- `posted_date`: the date it went live, in `YYYY-MM-DD` format.
+
+Example with the template header:
 
 ```csv
 reel,hook,views,likes,comments,saves,follows,posted_date
-```
-
-Example row:
-
-```csv
 3,mistake,12400,860,41,312,58,2026-12-05
 ```
 
 Rules:
 - Log manually after posting, nothing here reads Instagram for you.
 - Wait **48-72 hours** after posting before scoring (early numbers lie).
-- Score on **saves + follows per 1,000 views** first (intent signals),
-  views second (reach), likes last (weakest signal).
-- Winner = highest saves+follows per 1,000 views. Next batch: 4
+- Calculate `1,000 × (saves + follows) / views`. The example scores
+  `1,000 × (312 + 58) / 12,400 ≈ 29.84`. Leave reels with zero views
+  unscored until they have views.
+- Rank by score, highest first. Break ties by more views, then more likes.
+  Comments are for context, not part of the score. Next batch: 4
   variations of the winner + 4 new hooks. Same niche, same host,
   same length.
 
