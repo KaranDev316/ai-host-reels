@@ -10,7 +10,7 @@ jobs:
           python-version: "3.12"
       - name: Planner check (all shipped example configs)
         run: |
-          for config in configs/example-batch.json configs/fitness-coach-15s.json configs/local-restaurant-30s.json; do
+          for config in configs/example-batch.json configs/fitness-coach-15s.json configs/local-restaurant-30s.json configs/picture-card-language-15s.json; do
             python scripts/plan_batch.py --config "$config" --check
           done
       - name: Cost calculator examples

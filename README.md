@@ -84,7 +84,7 @@ Next: connect Higgsfield to Claude (SETUP.md), then ask Claude for the cost and 
 - **Cost calculator** (`scripts/cost_estimate.py`), prices each clip
   from its own duration (mixed-length batches included), with an
   optional re-run buffer and weekly projection.
-- **Three example configs** in different niches and formats (below),
+- **Four example configs** in different niches and formats (below),
   all passing `--check`.
 - **Hook library** (`prompts/8-hooks.md`), the 8 archetypes with a
   fill-in template and worked examples.
@@ -95,7 +95,7 @@ Next: connect Higgsfield to Claude (SETUP.md), then ask Claude for the cost and 
 
 ## Example configs
 
-All three are placeholders with `soul_id: null`, copy one, swap in
+All four are placeholders with `soul_id: null`, copy one, swap in
 your niche and host, and keep your real config out of version control
 (`configs/*.local.json` is gitignored).
 
@@ -104,10 +104,12 @@ your niche and host, and keep your real config out of version control
 | `configs/example-batch.json` | AI tools for small business owners | 8 × 10s |
 | `configs/fitness-coach-15s.json` | Beginner home fitness for busy adults | 8 × 15s |
 | `configs/local-restaurant-30s.json` | A neighborhood restaurant introducing its menu | 8 × 30s |
+| `configs/picture-card-language-15s.json` | Beginner language practice using picture cards | 8 × 15s |
 
 ```bash
 python3 scripts/plan_batch.py --config configs/fitness-coach-15s.json --check
 python3 scripts/plan_batch.py --config configs/local-restaurant-30s.json --check
+python3 scripts/plan_batch.py --config configs/picture-card-language-15s.json --check
 ```
 
 ## Cost calculator

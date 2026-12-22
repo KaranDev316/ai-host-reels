@@ -19,6 +19,7 @@ CONFIGS = [
     "configs/example-batch.json",
     "configs/fitness-coach-15s.json",
     "configs/local-restaurant-30s.json",
+    "configs/picture-card-language-15s.json",
 ]
 
 
