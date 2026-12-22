@@ -1,0 +1,118 @@
+{
+    "batch_name": "example-picture-card-language-practice-15s",
+    "defaults": {
+        "actions_per_clip": 1,
+        "aspect_ratio": "9:16",
+        "camera_move": "slow push-in",
+        "duration_seconds": 15,
+        "model": "Magi-2",
+        "resolution": "1080p",
+        "sound": true
+    },
+    "hooks": [
+        {
+            "actions": [
+                "host turns over a picture card"
+            ],
+            "archetype": "contrarian claim",
+            "camera_move": "slow push-in",
+            "cta": "Pick a picture from your desk.",
+            "hook_line": "A practice card can start a conversation.",
+            "host_line": "I pick one picture and say one sentence about it.",
+            "reel": 1,
+            "visual": "Host sets a picture card on a blank notebook"
+        },
+        {
+            "actions": [
+                "host raises three fingers"
+            ],
+            "archetype": "number / result",
+            "camera_move": "slow push-in",
+            "cta": "Try the three steps with a cup.",
+            "hook_line": "Three ways to use one word.",
+            "host_line": "Name the object, describe its color, then ask a question.",
+            "reel": 2,
+            "visual": "Host holds up a picture of a cup"
+        },
+        {
+            "actions": [
+                "host flips the card"
+            ],
+            "archetype": "mistake",
+            "camera_move": "slow push-in",
+            "cta": "Make one double-sided card.",
+            "hook_line": "Do not answer the card before you look.",
+            "host_line": "I say what I see, then turn the card over to check.",
+            "reel": 3,
+            "visual": "Host pauses over a picture card with a blank back"
+        },
+        {
+            "actions": [
+                "host points to the plant in the picture"
+            ],
+            "archetype": "question",
+            "camera_move": "slow push-in",
+            "cta": "Say one sentence aloud.",
+            "hook_line": "What can you say about this picture?",
+            "host_line": "I see a window and a plant. What do you see?",
+            "reel": 4,
+            "visual": "Host shows a picture of a plant beside a window"
+        },
+        {
+            "actions": [
+                "host turns to the next page"
+            ],
+            "archetype": "story",
+            "camera_move": "slow push-in",
+            "cta": "Add a question to a sketch.",
+            "hook_line": "The first page of my picture notebook.",
+            "host_line": "I drew a lamp yesterday. Today I added a question about it.",
+            "reel": 5,
+            "visual": "Host shows a notebook with a simple lamp drawing"
+        },
+        {
+            "actions": [
+                "host writes an adjective"
+            ],
+            "archetype": "demo",
+            "camera_move": "slow push-in",
+            "cta": "Try describing the object on your desk.",
+            "hook_line": "Turn a picture into one practice sentence.",
+            "host_line": "This is a cup. Now I can add one adjective.",
+            "reel": 6,
+            "visual": "Host at a desk with a cup and an empty index card"
+        },
+        {
+            "actions": [
+                "host lifts the card toward camera"
+            ],
+            "archetype": "myth-bust",
+            "camera_move": "slow push-in",
+            "cta": "Draw one everyday object.",
+            "hook_line": "A practice card does not need a printed picture.",
+            "host_line": "Here is a quick drawing and a short sentence to go with it.",
+            "reel": 7,
+            "visual": "Host displays a card with a simple pencil drawing"
+        },
+        {
+            "actions": [
+                "host sets the sketch beside the notebook"
+            ],
+            "archetype": "prediction",
+            "camera_move": "slow push-in",
+            "cta": "Choose a scene for your next card.",
+            "hook_line": "Tomorrow's card: a scene instead of an object.",
+            "host_line": "I will sketch a park bench and write a question about it.",
+            "reel": 8,
+            "visual": "Host beside a blank notebook and a sketch of a bench"
+        }
+    ],
+    "host": {
+        "description": "Fictional practice-card presenter at a small desk, speaking to the camera",
+        "name": "Practice card presenter",
+        "soul_id": null,
+        "voice_note": "Placeholder voice for the offline example."
+    },
+    "niche": "beginner language practice using picture cards",
+    "note": "Fictional planning example only. Adapt the objects, sentences and language to your own practice."
+}
