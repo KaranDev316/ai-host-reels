@@ -31,7 +31,7 @@ Claude should answer with your balance. If it can't, the connector
 isn't on in that chat, or the Higgsfield sign-in didn't complete.
 
 Notes:
-- Every generation through a connected agent deducts credits, whatever
+- Every generation through a connected tool deducts credits, whatever
   your plan. "Unlimited" / free generations apply only to manual use
   on higgsfield.ai, not through MCP.
 - All generations land in your Assets at higgsfield.ai, tagged with the
@@ -109,10 +109,10 @@ Copy [tracking-template.csv](tracking-template.csv) to `tracking.csv` or
 import it into a spreadsheet. Keep the template empty: only your local
 `tracking.csv` is ignored by Git. Use one row per reel:
 
-- `reel`: the reel number from the batch brief.
+- `reel`: its number in the batch brief.
 - `hook`: the opening hook's name, such as `mistake`.
 - `views`, `likes`, `comments`, `saves`: the counts for that reel.
-- `follows`: new followers attributed to the reel, not the account total.
+- `follows`: new followers attributed to that post, not the account total.
 - `posted_date`: the date it went live, in `YYYY-MM-DD` format.
 
 Example with the template header:
